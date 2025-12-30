@@ -1,0 +1,22 @@
+.title,p,.form-label{
+  display: flex;
+  text-align: left;
+}
+p{
+  font-family: Arial;
+  font-size: 15px;
+}
+.copyright{
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+}
+.copy{
+  display: flex;
+  justify-content: center;
+}
+.vh-100 {
+  background-image: url('/assets/abstract_pattern.jpg') !important;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

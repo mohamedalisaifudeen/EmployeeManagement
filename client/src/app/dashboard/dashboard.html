@@ -1,0 +1,78 @@
+<app-navbar/>
+<div class="dashboard-container">
+  <div class="container">
+    <div class="dashboard-header">
+      <h1><i class="fas fa-chart-line"></i> Employee System Dashboard</h1>
+      <p>Real-time employee management overview</p>
+    </div>
+
+    <div *ngIf="data|async as count" class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="stat-card total">
+          <div class="stat-icon">
+            <img src="assets/manager.png" alt="Person">
+          </div>
+          <div class="stat-title">Total Registered Employees</div>
+          <div class="stat-number" id="totalEmployees">{{count.total ?? "Nan"}}</div>
+          <div class="stat-change">
+            <i class="fas fa-arrow-up text-success"></i>
+            <span>12% from last month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="stat-card active">
+          <div class="stat-icon">
+            <img src="assets/manager.png" alt="Person">
+          </div>
+          <div class="stat-title">Active Employees</div>
+          <div class="stat-number" id="activeEmployees">{{count.active ?? "Nan"}}</div>
+          <div class="stat-change">
+            <i class="fas fa-arrow-up text-success"></i>
+            <span>5% from last month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="stat-card deactivated">
+          <div class="stat-icon">
+            <img src="assets/manager.png" alt="Person">
+          </div>
+          <div class="stat-title">Deactivated Employees</div>
+          <div class="stat-number" id="deactivatedEmployees">{{count.inactive ?? "NAN"}}</div>
+          <div class="stat-change">
+            <i class="fas fa-arrow-down text-danger"></i>
+            <span>3% from last month</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  function animateValue(id, start, end, duration) {
+    const obj = document.getElementById(id);
+    const range = end - start;
+    const increment = end > start ? 1 : -1;
+    const stepTime = Math.abs(Math.floor(duration / range));
+    let current = start;
+
+    const timer = setInterval(function() {
+      current += increment;
+      obj.textContent = current.toLocaleString();
+      if (current === end) {
+        clearInterval(timer);
+      }
+    }, stepTime);
+  }
+
+  window.addEventListener('load', function() {
+    animateValue('totalEmployees', 0, 1247, 1500);
+    animateValue('activeEmployees', 0, 1198, 1500);
+    animateValue('deactivatedEmployees', 0, 49, 1500);
+  });
+</script>
